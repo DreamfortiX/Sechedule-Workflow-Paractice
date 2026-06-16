@@ -1,0 +1,16 @@
+name: Schedule_Workflow
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+
+jobs:
+  run_script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print Message
+        run: echo "This workflow runs every day at 00:00 UTC"
